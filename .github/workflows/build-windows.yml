@@ -36,12 +36,10 @@ jobs:
       - name: Checkout pinned Source/GMod SDK
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          repository: schweiziske/gmod-project-sdk
-          ssh-key: ${{ secrets.SDK_DEPLOY_KEY }}
-          ref: e3910f8106c77f356114e12c9ca7d6592489e1ef
+          repository: RaphaelIT7/mini-source-sdk
+          ref: gmod-changes
           path: .cache/deps/sdk
           persist-credentials: false
-          # These profiles do not use the current Valve/TF2 submodule.
           submodules: false
       - name: Checkout pinned GMod Lua headers
         if: startsWith(matrix.target, 'gmod-')
