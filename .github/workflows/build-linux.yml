@@ -72,7 +72,8 @@ jobs:
           BETA_ARGS: ${{ matrix.beta }}
         run: |
           mkdir -p "$RUNNER_TEMP/steamcmd" "$RUNNER_TEMP/gmod_srv"
-          curl -sqL "https://akamaihd.net" | tar -xz -C "$RUNNER_TEMP/steamcmd"
+          curl -fsSL "https://client-update.steamstatic.com/installer/steamcmd_linux.tar.gz" -o "$RUNNER_TEMP/steamcmd.tar.gz"
+          tar -xzf "$RUNNER_TEMP/steamcmd.tar.gz" -C "$RUNNER_TEMP/steamcmd"
           "$RUNNER_TEMP/steamcmd/steamcmd.sh" +force_install_dir "$RUNNER_TEMP/gmod_srv" +login anonymous +app_update 4020 $BETA_ARGS validate +quit
           mkdir -p "$GITHUB_WORKSPACE/.cache/deps/sdk/gmod/src/lib/public/linux32" "$GITHUB_WORKSPACE/.cache/deps/sdk/gmod/src/lib/public/linux64"
           if [[ "$TARGET_BIN" == "bin" ]]; then
@@ -80,6 +81,7 @@ jobs:
           else
             cp -f "$RUNNER_TEMP/gmod_srv/bin/linux64/"*tier0* "$RUNNER_TEMP/gmod_srv/bin/linux64/"*vstdlib* "$GITHUB_WORKSPACE/.cache/deps/sdk/gmod/src/lib/public/linux64/" || true
           fi
+
 
       - name: Build and package Linux binaries
         shell: bash
