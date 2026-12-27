@@ -90,7 +90,7 @@ elseif(volt_linux OR SOURCE_SDK_PROFILE STREQUAL "gmod-beta")
     set(VOLT_GMOD_SDK_LIB_DIR "${VOLT_GMOD_SDK}/lib/beta/x64")
   endif()
   set(volt_sdk_module_libraries SourceSDK::tier1)
-  set(volt_sdk_backend_libraries SourceSDK::mathlib SourceSDK::tier2_interfaces)
+  set(volt_sdk_backend_libraries SourceSDK::mathlib SourceSDK::tier2)
 else()
   vjolt_gmod_sdk_library_dir(VOLT_GMOD_SDK_LIB_DIR "${VOLT_GMOD_SDK}")
   set(volt_sdk_module_libraries "${VOLT_GMOD_SDK_LIB_DIR}/tier0.lib"
